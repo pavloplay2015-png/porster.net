@@ -1,0 +1,175 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Public player and developer profile without PII",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "handle": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bio": { "type": "string", "maxLength": 400 },
+        "isDeveloper": { "type": "boolean" },
+        "studioName": { "type": "string", "maxLength": 80 },
+        "followersCount": { "type": "number" },
+        "publishedCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "handle", "isDeveloper", "followersCount", "publishedCount", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private user account data, theme, language preference, and security cooldown",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "emailVerified": { "type": "boolean" },
+        "preferredLanguage": { "type": "string", "minLength": 2, "maxLength": 16, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "theme": { "type": "string", "enum": ["black", "white", "beige", "blue"] },
+        "publishLockedUntilMs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "emailVerified", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "Game": {
+      "title": "Game",
+      "description": "Published HTML5 game on Porster",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "shortDescription": { "type": "string", "maxLength": 220 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "genre": { "type": "string", "enum": ["Action", "Adventure", "Puzzle", "Strategy", "Racing", "Arcade", "RPG", "Simulation"] },
+        "tags": { "type": "array" },
+        "developerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "developerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "coverUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "trailerUrl": { "type": "string", "maxLength": 500 },
+        "iconCode": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "bundleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "entryUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "archiveKey": { "type": "string", "maxLength": 500 },
+        "fileCount": { "type": "number" },
+        "totalBytes": { "type": "number" },
+        "version": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "priceCents": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "scanStatus": { "type": "string", "enum": ["accepted", "rejected"] },
+        "ratingAvg": { "type": "number" },
+        "ratingCount": { "type": "number" },
+        "playCount": { "type": "number" },
+        "featured": { "type": "boolean" },
+        "trending": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "title", "slug", "shortDescription", "description", "genre", "tags",
+        "developerUid", "developerName", "coverUrl", "iconCode", "bundleId", "entryUrl",
+        "fileCount", "totalBytes", "version", "priceCents", "visibility", "ratingAvg",
+        "ratingCount", "playCount", "featured", "trending", "createdAt", "updatedAt"
+      ]
+    },
+    "GameReview": {
+      "title": "GameReview",
+      "description": "Player rating and review on a game",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gameId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 3, "maxLength": 1200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "gameId", "authorUid", "authorName", "rating", "comment", "createdAt", "updatedAt"]
+    },
+    "LibraryEntry": {
+      "title": "LibraryEntry",
+      "description": "Player saved game and play telemetry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 260, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gameId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "favorite": { "type": "boolean" },
+        "playCount": { "type": "number" },
+        "lastPlayedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "gameId", "favorite", "playCount", "lastPlayedAt", "createdAt", "updatedAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Community showcase, devlog, or player discussion post",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "category": { "type": "string", "enum": ["Devlog", "Showcase", "Feedback", "Tournament"] },
+        "title": { "type": "string", "minLength": 4, "maxLength": 120 },
+        "body": { "type": "string", "minLength": 10, "maxLength": 2500 },
+        "gameId": { "type": "string", "maxLength": 128 },
+        "likesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorUid", "authorName", "category", "title", "body", "likesCount", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "link": { "type": "string", "maxLength": 200 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "message", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users_public/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public player and developer profiles"
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII, theme, language, and cooldown state for authenticated user"
+    },
+    "/games/{gameId}": {
+      "schema": { "$ref": "#/entities/Game" },
+      "description": "Published HTML5 games catalog with public/private visibility"
+    },
+    "/games/{gameId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/GameReview" },
+      "description": "Player reviews for a specific game"
+    },
+    "/libraries/{entryId}": {
+      "schema": { "$ref": "#/entities/LibraryEntry" },
+      "description": "Player saved game library entries"
+    },
+    "/community_posts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Community posts and devlogs"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User-scoped notifications"
+    }
+  }
+}

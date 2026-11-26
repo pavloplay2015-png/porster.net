@@ -1,0 +1,85 @@
+{
+  "nav": {
+    "home": "ホーム",
+    "store": "ストア",
+    "library": "ライブラリ",
+    "community": "コミュニティ",
+    "developers": "開発者",
+    "searchPlaceholder": "HTML5ゲーム、スタジオ、タグを検索...",
+    "notifications": "通知",
+    "noNotifications": "新しい通知はありません。",
+    "markAllRead": "既読にする",
+    "signIn": "サインイン",
+    "profile": "プロフィール",
+    "signOut": "サインアウト"
+  },
+  "home": {
+    "featuredBadge": "注目リリース",
+    "playNow": "今すぐプレイ",
+    "viewDetails": "詳細を見る",
+    "trending": "トレンド",
+    "popular": "人気ゲーム",
+    "recentlyPublished": "新着公開",
+    "recommended": "おすすめ",
+    "categories": "カテゴリから探す",
+    "popularDevelopers": "人気デベロッパー",
+    "newReleases": "新作リリース",
+    "seeAllStore": "すべて見る",
+    "free": "無料"
+  },
+  "store": {
+    "title": "ゲームストア",
+    "subtitle": "ダウンロード不要でブラウザ上で即座に遊べるHTML5ゲームを探しましょう。",
+    "allCategories": "すべてのカテゴリ",
+    "allPrices": "すべて",
+    "freeOnly": "無料",
+    "paidOnly": "有料",
+    "sortPopular": "人気順",
+    "sortNewest": "新着順",
+    "sortRating": "評価順",
+    "noMatches": "条件に一致するゲームが見つかりません。",
+    "resetFilters": "フィルターをリセット"
+  },
+  "game": {
+    "launchBrowser": "ブラウザでプレイ",
+    "fullscreen": "全画面",
+    "reloadGame": "再起動",
+    "addToLibrary": "ライブラリに保存",
+    "inLibrary": "保存済み",
+    "favorite": "お気に入り",
+    "favorited": "お気に入り済み",
+    "about": "ゲームについて",
+    "packageInfo": "HTML5 パッケージ",
+    "reviews": "プレイヤーレビュー",
+    "writeReview": "レビューを書く",
+    "submitReview": "レビューを投稿",
+    "signInToReview": "評価・レビューを投稿するにはGoogleでサインインしてください。",
+    "plays": "回プレイ"
+  },
+  "library": {
+    "title": "マイライブラリ",
+    "subtitle": "保存またはプレイしたHTML5ゲームの一覧です。",
+    "signInPrompt": "サインインしてライブラリとプレイ履歴を同期します。",
+    "allSaved": "すべて",
+    "favorites": "お気に入り",
+    "empty": "ライブラリは空です。ストアからゲームを保存してください。"
+  },
+  "community": {
+    "title": "コミュニティ",
+    "subtitle": "Porsterクリエイターやプレイヤーの開発記録・フィードバック。",
+    "newPost": "投稿を作成",
+    "postTitle": "タイトル",
+    "postBody": "開発状況や感想を共有...",
+    "submitPost": "コミュニティに投稿"
+  },
+  "developers": {
+    "title": "デベロッパースタジオ",
+    "subtitle": "HTML5ゲームアーカイブ（.zip）または単体 .html ファイルをアップロードしてPorsterに公開します。",
+    "publishNew": "新しいHTML5ゲームを公開",
+    "uploadLabel": "ゲームパッケージ（index.htmlを含む .zip または .html）",
+    "downloadSample": "サンプルHTML5をダウンロード",
+    "publishButton": "Porsterに公開",
+    "yourGames": "公開中のゲーム",
+    "signInDeveloper": "HTML5ゲームをアップロード・管理するにはサインインしてください。"
+  }
+}

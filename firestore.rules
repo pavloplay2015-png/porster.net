@@ -1,0 +1,370 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Shared Primitives ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'pavloplay2015@gmail.com'
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidLibraryId(id) {
+      return id is string && id.size() >= 3 && id.size() <= 260 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSlug(slug) {
+      return slug is string && slug.size() >= 2 && slug.size() <= 100 && slug.matches('^[a-z0-9\\-]+$');
+    }
+
+    function isBuiltInGameId(gameId) {
+      return gameId in [
+        'orbital-drift',
+        'crypt-of-echoes',
+        'prism-logic',
+        'chrono-bastion',
+        'velocity-horizon',
+        'valkyrie-protocol'
+      ];
+    }
+
+    // --- Entity Validation Helpers ---
+    function isValidPublicProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'handle', 'isDeveloper', 'followersCount', 'publishedCount', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'handle', 'bio', 'isDeveloper', 'studioName', 'followersCount', 'publishedCount', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 64
+        && data.handle is string && data.handle.size() >= 2 && data.handle.size() <= 40 && data.handle.matches('^[a-zA-Z0-9_\\-]+$')
+        && (!('bio' in data) || (data.bio is string && data.bio.size() <= 400))
+        && data.isDeveloper is bool
+        && (!('studioName' in data) || (data.studioName is string && data.studioName.size() <= 80))
+        && data.followersCount is number && data.followersCount >= 0
+        && data.publishedCount is number && data.publishedCount >= 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPrivateInfo(data) {
+      return data.keys().hasAll(['uid', 'email', 'emailVerified', 'preferredLanguage', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'emailVerified', 'preferredLanguage', 'theme', 'publishLockedUntilMs', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.emailVerified is bool
+        && data.preferredLanguage is string && data.preferredLanguage.size() >= 2 && data.preferredLanguage.size() <= 16 && data.preferredLanguage.matches('^[a-zA-Z0-9_\\-]+$')
+        && (!('theme' in data) || data.theme in ['black', 'white', 'beige', 'blue'])
+        && (!('publishLockedUntilMs' in data) || (data.publishLockedUntilMs is number && data.publishLockedUntilMs >= 0))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGame(data) {
+      return data.keys().hasAll([
+        'id', 'title', 'slug', 'shortDescription', 'description', 'genre', 'tags',
+        'developerUid', 'developerName', 'coverUrl', 'iconCode', 'bundleId', 'entryUrl',
+        'fileCount', 'totalBytes', 'version', 'priceCents', 'visibility', 'ratingAvg', 'ratingCount',
+        'playCount', 'featured', 'trending', 'createdAt', 'updatedAt'
+      ])
+        && data.keys().hasOnly([
+          'id', 'title', 'slug', 'shortDescription', 'description', 'genre', 'tags',
+          'developerUid', 'developerName', 'coverUrl', 'logoUrl', 'trailerUrl', 'iconCode', 'bundleId', 'entryUrl',
+          'archiveKey', 'fileCount', 'totalBytes', 'version', 'priceCents', 'visibility', 'scanStatus', 'ratingAvg',
+          'ratingCount', 'playCount', 'featured', 'trending', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 80
+        && isValidSlug(data.slug)
+        && data.shortDescription is string && data.shortDescription.size() <= 220
+        && data.description is string && data.description.size() <= 4000
+        && data.genre in ['Action', 'Adventure', 'Puzzle', 'Strategy', 'Racing', 'Arcade', 'RPG', 'Simulation']
+        && data.tags is list && data.tags.size() <= 8
+        && (data.tags.size() == 0 || (data.tags[0] is string && data.tags[0].size() >= 1 && data.tags[0].size() <= 32))
+        && isValidId(data.developerUid)
+        && data.developerName is string && data.developerName.size() >= 1 && data.developerName.size() <= 80
+        && data.coverUrl is string && data.coverUrl.size() >= 1 && data.coverUrl.size() <= 500
+        && (!('logoUrl' in data) || (data.logoUrl is string && data.logoUrl.size() <= 500))
+        && (!('trailerUrl' in data) || (data.trailerUrl is string && data.trailerUrl.size() <= 500))
+        && data.iconCode is string && data.iconCode.size() >= 1 && data.iconCode.size() <= 16
+        && isValidId(data.bundleId)
+        && data.entryUrl is string && data.entryUrl.size() >= 1 && data.entryUrl.size() <= 500
+        && (!('archiveKey' in data) || (data.archiveKey is string && data.archiveKey.size() <= 500))
+        && data.fileCount is number && data.fileCount >= 1
+        && data.totalBytes is number && data.totalBytes >= 1
+        && data.version is string && data.version.size() >= 1 && data.version.size() <= 24
+        && data.priceCents is number && data.priceCents >= 0
+        && data.visibility in ['public', 'private']
+        && (!('scanStatus' in data) || data.scanStatus in ['accepted', 'rejected'])
+        && data.ratingAvg is number && data.ratingAvg >= 0 && data.ratingAvg <= 5
+        && data.ratingCount is number && data.ratingCount >= 0
+        && data.playCount is number && data.playCount >= 0
+        && data.featured is bool
+        && data.trending is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReview(data, gameId) {
+      return data.keys().hasAll(['id', 'gameId', 'authorUid', 'authorName', 'rating', 'comment', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'gameId', 'authorUid', 'authorName', 'rating', 'comment', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && data.gameId == gameId
+        && isValidId(data.authorUid)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 64
+        && data.rating is number && data.rating >= 1 && data.rating <= 5
+        && data.comment is string && data.comment.size() >= 3 && data.comment.size() <= 1200
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLibraryEntry(data) {
+      return data.keys().hasAll(['id', 'uid', 'gameId', 'favorite', 'playCount', 'lastPlayedAt', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'uid', 'gameId', 'favorite', 'playCount', 'lastPlayedAt', 'createdAt', 'updatedAt'])
+        && isValidLibraryId(data.id)
+        && isValidId(data.uid)
+        && isValidId(data.gameId)
+        && data.favorite is bool
+        && data.playCount is number && data.playCount >= 0
+        && data.lastPlayedAt is timestamp
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCommunityPost(data) {
+      return data.keys().hasAll(['id', 'authorUid', 'authorName', 'category', 'title', 'body', 'likesCount', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'authorUid', 'authorName', 'category', 'title', 'body', 'gameId', 'likesCount', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.authorUid)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 64
+        && data.category in ['Devlog', 'Showcase', 'Feedback', 'Tournament']
+        && data.title is string && data.title.size() >= 4 && data.title.size() <= 120
+        && data.body is string && data.body.size() >= 10 && data.body.size() <= 2500
+        && (!('gameId' in data) || (data.gameId is string && data.gameId.size() <= 128))
+        && data.likesCount is number && data.likesCount >= 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll(['id', 'userId', 'title', 'message', 'read', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'title', 'message', 'link', 'read', 'createdAt'])
+        && isValidId(data.id)
+        && isValidId(data.userId)
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 120
+        && data.message is string && data.message.size() >= 2 && data.message.size() <= 300
+        && (!('link' in data) || (data.link is string && data.link.size() <= 200))
+        && data.read is bool
+        && data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    match /users_public/{userId} {
+      allow get: if isValidId(userId);
+      allow list: if true;
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isValidPublicProfile(incoming())
+        && incoming().uid == request.auth.uid
+        && userId == request.auth.uid
+        && incoming().followersCount == 0
+        && incoming().publishedCount == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isValidPublicProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'handle', 'bio', 'isDeveloper', 'studioName', 'publishedCount', 'updatedAt'])) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly(['followersCount', 'updatedAt']))
+        );
+      allow delete: if isAdmin();
+    }
+
+    match /users_private/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow create: if isSignedIn()
+        && isValidId(userId)
+        && isValidPrivateInfo(incoming())
+        && incoming().uid == request.auth.uid
+        && userId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(userId)
+        && isValidPrivateInfo(incoming())
+        && (isOwner(userId) || isAdmin())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'emailVerified', 'preferredLanguage', 'theme', 'publishLockedUntilMs', 'updatedAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /games/{gameId} {
+      allow get: if isValidId(gameId) && (
+        resource == null ||
+        resource.data.visibility == 'public' ||
+        (isSignedIn() && (resource.data.developerUid == request.auth.uid || isAdmin()))
+      );
+      allow list: if resource.data.visibility == 'public' || (isSignedIn() && resource.data.developerUid == request.auth.uid);
+      allow create: if isVerified()
+        && isValidId(gameId)
+        && isValidGame(incoming())
+        && incoming().id == gameId
+        && incoming().developerUid == request.auth.uid
+        && (isAdmin() || (incoming().featured == false && incoming().trending == false && incoming().playCount == 0 && incoming().ratingCount == 0 && incoming().ratingAvg == 0))
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(gameId)
+        && isValidGame(incoming())
+        && incoming().id == existing().id
+        && incoming().developerUid == existing().developerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (existing().developerUid == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'shortDescription', 'description', 'genre', 'tags',
+            'coverUrl', 'logoUrl', 'trailerUrl', 'iconCode', 'bundleId', 'entryUrl', 'archiveKey',
+            'fileCount', 'totalBytes', 'version', 'priceCents', 'visibility', 'scanStatus', 'updatedAt'
+          ])) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['playCount', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['ratingAvg', 'ratingCount', 'updatedAt'])
+        );
+      allow delete: if isVerified() && isValidId(gameId) && (existing().developerUid == request.auth.uid || isAdmin());
+
+      match /reviews/{reviewId} {
+        allow get: if isValidId(gameId) && isValidId(reviewId);
+        allow list: if isValidId(gameId);
+        allow create: if isVerified()
+          && isValidId(gameId)
+          && isValidId(reviewId)
+          && isValidReview(incoming(), gameId)
+          && incoming().id == reviewId
+          && incoming().authorUid == request.auth.uid
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && (isBuiltInGameId(gameId) || exists(/databases/$(database)/documents/games/$(gameId)));
+        allow update: if isVerified()
+          && isValidId(gameId)
+          && isValidId(reviewId)
+          && isValidReview(incoming(), gameId)
+          && (existing().authorUid == request.auth.uid || isAdmin())
+          && incoming().id == existing().id
+          && incoming().gameId == existing().gameId
+          && incoming().authorUid == existing().authorUid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['rating', 'comment', 'updatedAt']);
+        allow delete: if isVerified() && isValidId(gameId) && isValidId(reviewId) && (existing().authorUid == request.auth.uid || isAdmin());
+      }
+    }
+
+    match /libraries/{entryId} {
+      allow get: if isSignedIn() && isValidLibraryId(entryId) && (resource == null || resource.data.uid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow create: if isVerified()
+        && isValidLibraryId(entryId)
+        && isValidLibraryEntry(incoming())
+        && incoming().id == entryId
+        && incoming().uid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (isBuiltInGameId(incoming().gameId) || exists(/databases/$(database)/documents/games/$(incoming().gameId)));
+      allow update: if isVerified()
+        && isValidLibraryId(entryId)
+        && isValidLibraryEntry(incoming())
+        && (existing().uid == request.auth.uid || isAdmin())
+        && incoming().id == existing().id
+        && incoming().uid == existing().uid
+        && incoming().gameId == existing().gameId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['favorite', 'playCount', 'lastPlayedAt', 'updatedAt']);
+      allow delete: if isVerified() && isValidLibraryId(entryId) && (existing().uid == request.auth.uid || isAdmin());
+    }
+
+    match /community_posts/{postId} {
+      allow get: if isValidId(postId);
+      allow list: if true;
+      allow create: if isVerified()
+        && isValidId(postId)
+        && isValidCommunityPost(incoming())
+        && incoming().id == postId
+        && incoming().authorUid == request.auth.uid
+        && incoming().likesCount == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(postId)
+        && isValidCommunityPost(incoming())
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (existing().authorUid == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'body', 'category', 'gameId', 'updatedAt'])) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'updatedAt'])
+        );
+      allow delete: if isVerified() && isValidId(postId) && (existing().authorUid == request.auth.uid || isAdmin());
+    }
+
+    match /notifications/{notificationId} {
+      allow get: if isSignedIn() && isValidId(notificationId) && (resource == null || resource.data.userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isVerified()
+        && isValidId(notificationId)
+        && isValidNotification(incoming())
+        && incoming().id == notificationId
+        && incoming().userId == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if isVerified()
+        && isValidId(notificationId)
+        && isValidNotification(incoming())
+        && (existing().userId == request.auth.uid || isAdmin())
+        && incoming().id == existing().id
+        && incoming().userId == existing().userId
+        && incoming().title == existing().title
+        && incoming().message == existing().message
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+      allow delete: if isVerified() && isValidId(notificationId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+  }
+}

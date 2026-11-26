@@ -1,0 +1,85 @@
+{
+  "nav": {
+    "home": "Home",
+    "store": "Store",
+    "library": "Library",
+    "community": "Community",
+    "developers": "Developers",
+    "searchPlaceholder": "Search HTML5 games, studios, tags...",
+    "notifications": "Notifications",
+    "noNotifications": "No notifications yet.",
+    "markAllRead": "Mark read",
+    "signIn": "Sign In",
+    "profile": "Profile",
+    "signOut": "Sign Out"
+  },
+  "home": {
+    "featuredBadge": "Featured Release",
+    "playNow": "Play Now",
+    "viewDetails": "Game Details",
+    "trending": "Trending Now",
+    "popular": "Popular Games",
+    "recentlyPublished": "Recently Published",
+    "recommended": "Recommended for You",
+    "categories": "Browse by Category",
+    "popularDevelopers": "Popular Developers",
+    "newReleases": "New Releases",
+    "seeAllStore": "Explore full catalog",
+    "free": "Free"
+  },
+  "store": {
+    "title": "Game Store",
+    "subtitle": "Discover and play HTML5 games built by independent studios—zero downloads required.",
+    "allCategories": "All Categories",
+    "allPrices": "All",
+    "freeOnly": "Free",
+    "paidOnly": "Paid",
+    "sortPopular": "Most Popular",
+    "sortNewest": "Newest Releases",
+    "sortRating": "Highest Rated",
+    "noMatches": "No games match your current filters.",
+    "resetFilters": "Reset filters"
+  },
+  "game": {
+    "launchBrowser": "Play in Browser",
+    "fullscreen": "Fullscreen",
+    "reloadGame": "Restart Game",
+    "addToLibrary": "Save to Library",
+    "inLibrary": "Saved in Library",
+    "favorite": "Favorite",
+    "favorited": "Favorited",
+    "about": "About this game",
+    "packageInfo": "HTML5 Package",
+    "reviews": "Player Reviews",
+    "writeReview": "Write a review",
+    "submitReview": "Post Review",
+    "signInToReview": "Sign in with Google to leave a rating and review.",
+    "plays": "plays"
+  },
+  "library": {
+    "title": "Your Library",
+    "subtitle": "Games you have saved or launched in your browser.",
+    "signInPrompt": "Sign in to sync your saved HTML5 games and play history across sessions.",
+    "allSaved": "All Saved",
+    "favorites": "Favorites",
+    "empty": "Your library is empty. Launch or save a game from the Store to build your collection."
+  },
+  "community": {
+    "title": "Community",
+    "subtitle": "Devlogs, tournament announcements, and feedback from Porster creators and players.",
+    "newPost": "Publish Post",
+    "postTitle": "Title",
+    "postBody": "Share an update, strategy guide, or feedback...",
+    "submitPost": "Publish to Community"
+  },
+  "developers": {
+    "title": "Developer Studio",
+    "subtitle": "Upload your HTML5 game archive (.zip) or standalone .html file and publish directly to Porster.",
+    "publishNew": "Publish New HTML5 Game",
+    "uploadLabel": "Game Package (.zip with index.html, or standalone .html)",
+    "downloadSample": "Download Sample Starter (.html)",
+    "publishButton": "Publish Game to Porster",
+    "yourGames": "Your Published Games",
+    "signInDeveloper": "Sign in to upload HTML5 games and manage your studio releases."
+  }
+}

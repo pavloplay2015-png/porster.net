@@ -1,0 +1,85 @@
+{
+  "nav": {
+    "home": "Головна",
+    "store": "Крамниця",
+    "library": "Бібліотека",
+    "community": "Спільнота",
+    "developers": "Розробникам",
+    "searchPlaceholder": "Пошук HTML5 ігор, студій, тегів...",
+    "notifications": "Сповіщення",
+    "noNotifications": "Нових сповіщень немає.",
+    "markAllRead": "Прочитано",
+    "signIn": "Увійти",
+    "profile": "Профіль",
+    "signOut": "Вийти"
+  },
+  "home": {
+    "featuredBadge": "Рекомендований реліз",
+    "playNow": "Грати зараз",
+    "viewDetails": "Детальніше",
+    "trending": "У тренді",
+    "popular": "Популярні ігри",
+    "recentlyPublished": "Нещодавно опубліковані",
+    "recommended": "Рекомендовано вам",
+    "categories": "Категорії ігор",
+    "popularDevelopers": "Популярні розробники",
+    "newReleases": "Нові релізи",
+    "seeAllStore": "Весь каталог",
+    "free": "Безкоштовно"
+  },
+  "store": {
+    "title": "Крамниця ігор",
+    "subtitle": "Відкривайте та грайте в HTML5 ігри від незалежних студій миттєво у браузері.",
+    "allCategories": "Усі категорії",
+    "allPrices": "Усі",
+    "freeOnly": "Безкоштовні",
+    "paidOnly": "Платні",
+    "sortPopular": "За популярністю",
+    "sortNewest": "Найновіші",
+    "sortRating": "Найвищий рейтинг",
+    "noMatches": "Ігор за обраними фільтрами не знайдено.",
+    "resetFilters": "Скинути фільтри"
+  },
+  "game": {
+    "launchBrowser": "Грати в браузері",
+    "fullscreen": "На весь екран",
+    "reloadGame": "Перезапустити",
+    "addToLibrary": "Додати в бібліотеку",
+    "inLibrary": "У бібліотеці",
+    "favorite": "Вподобати",
+    "favorited": "В обраному",
+    "about": "Про гру",
+    "packageInfo": "HTML5 пакет",
+    "reviews": "Відгуки гравців",
+    "writeReview": "Написати відгук",
+    "submitReview": "Опублікувати відгук",
+    "signInToReview": "Увійдіть через Google, щоб залишити оцінку та відгук.",
+    "plays": "запусків"
+  },
+  "library": {
+    "title": "Ваша бібліотека",
+    "subtitle": "Збережені та запущені вами HTML5 ігри.",
+    "signInPrompt": "Увійдіть, щоб синхронізувати свою бібліотеку та історію ігор.",
+    "allSaved": "Усі збережені",
+    "favorites": "Обране",
+    "empty": "Бібліотека порожня. Збережіть гру в Крамниці, щоб вона з'явилась тут."
+  },
+  "community": {
+    "title": "Спільнота",
+    "subtitle": "Девлоги, анонси турнірів та відгуки творців і гравців Porster.",
+    "newPost": "Створити допис",
+    "postTitle": "Заголовок",
+    "postBody": "Поділіться новиною, порадою або відгуком...",
+    "submitPost": "Опублікувати"
+  },
+  "developers": {
+    "title": "Студія розробника",
+    "subtitle": "Завантажте архів HTML5 гри (.zip) або окремий .html файл та опублікуйте його на Porster.",
+    "publishNew": "Опублікувати HTML5 гру",
+    "uploadLabel": "Пакет гри (.zip з index.html або .html файл)",
+    "downloadSample": "Завантажити тестовий шаблон (.html)",
+    "publishButton": "Опублікувати гру на Porster",
+    "yourGames": "Ваші опубліковані ігри",
+    "signInDeveloper": "Увійдіть, щоб завантажувати HTML5 ігри та керувати релізами."
+  }
+}

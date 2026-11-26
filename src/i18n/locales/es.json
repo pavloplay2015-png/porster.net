@@ -1,0 +1,85 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "store": "Tienda",
+    "library": "Biblioteca",
+    "community": "Comunidad",
+    "developers": "Desarrolladores",
+    "searchPlaceholder": "Buscar juegos HTML5, estudios, etiquetas...",
+    "notifications": "Notificaciones",
+    "noNotifications": "Sin notificaciones nuevas.",
+    "markAllRead": "Marcar leídas",
+    "signIn": "Iniciar sesión",
+    "profile": "Perfil",
+    "signOut": "Cerrar sesión"
+  },
+  "home": {
+    "featuredBadge": "Lanzamiento destacado",
+    "playNow": "Jugar ahora",
+    "viewDetails": "Detalles del juego",
+    "trending": "Tendencias",
+    "popular": "Juegos populares",
+    "recentlyPublished": "Publicados recientemente",
+    "recommended": "Recomendados para ti",
+    "categories": "Explorar por categoría",
+    "popularDevelopers": "Estudios populares",
+    "newReleases": "Nuevos lanzamientos",
+    "seeAllStore": "Explorar catálogo",
+    "free": "Gratis"
+  },
+  "store": {
+    "title": "Tienda de juegos",
+    "subtitle": "Descubre y juega títulos HTML5 al instante en tu navegador sin descargas.",
+    "allCategories": "Todas las categorías",
+    "allPrices": "Todos",
+    "freeOnly": "Gratis",
+    "paidOnly": "De pago",
+    "sortPopular": "Más populares",
+    "sortNewest": "Más recientes",
+    "sortRating": "Mejor valorados",
+    "noMatches": "Ningún juego coincide con los filtros actuales.",
+    "resetFilters": "Restablecer filtros"
+  },
+  "game": {
+    "launchBrowser": "Jugar en navegador",
+    "fullscreen": "Pantalla completa",
+    "reloadGame": "Reiniciar juego",
+    "addToLibrary": "Guardar en biblioteca",
+    "inLibrary": "En biblioteca",
+    "favorite": "Favorito",
+    "favorited": "En favoritos",
+    "about": "Acerca del juego",
+    "packageInfo": "Paquete HTML5",
+    "reviews": "Reseñas de jugadores",
+    "writeReview": "Escribir reseña",
+    "submitReview": "Publicar reseña",
+    "signInToReview": "Inicia sesión con Google para valorar y reseñar.",
+    "plays": "partidas"
+  },
+  "library": {
+    "title": "Tu biblioteca",
+    "subtitle": "Juegos guardados o jugados en tu navegador.",
+    "signInPrompt": "Inicia sesión para sincronizar tus juegos HTML5 guardados.",
+    "allSaved": "Todos",
+    "favorites": "Favoritos",
+    "empty": "Tu biblioteca está vacía. Guarda un juego desde la Tienda."
+  },
+  "community": {
+    "title": "Comunidad",
+    "subtitle": "Bitácoras de desarrollo, torneos y comentarios de la comunidad Porster.",
+    "newPost": "Publicar entrada",
+    "postTitle": "Título",
+    "postBody": "Comparte una actualización o comentario...",
+    "submitPost": "Publicar"
+  },
+  "developers": {
+    "title": "Estudio de desarrolladores",
+    "subtitle": "Sube tu archivo HTML5 (.zip o .html) y publícalo directamente en Porster.",
+    "publishNew": "Publicar nuevo juego HTML5",
+    "uploadLabel": "Paquete del juego (.zip con index.html o .html)",
+    "downloadSample": "Descargar plantilla (.html)",
+    "publishButton": "Publicar en Porster",
+    "yourGames": "Tus juegos publicados",
+    "signInDeveloper": "Inicia sesión para subir juegos HTML5 y gestionar tus lanzamientos."
+  }
+}

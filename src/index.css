@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+:root[data-theme="black"] {
+  --p-canvas: #0B0D12;
+  --p-surface: #13161F;
+  --p-elevated: #1A1E2A;
+  --p-border: rgba(255, 255, 255, 0.09);
+  --p-text: #F2F4F8;
+  --p-muted: #9AA4B8;
+  --p-accent: #FF5A36;
+  --p-accent-hover: #FF7354;
+  --p-accent-fg: #FFFFFF;
+}
+
+:root[data-theme="white"] {
+  --p-canvas: #F8FAFC;
+  --p-surface: #FFFFFF;
+  --p-elevated: #F1F5F9;
+  --p-border: rgba(15, 23, 42, 0.11);
+  --p-text: #0F172A;
+  --p-muted: #475569;
+  --p-accent: #E04826;
+  --p-accent-hover: #C93A1A;
+  --p-accent-fg: #FFFFFF;
+}
+
+:root[data-theme="beige"] {
+  --p-canvas: #F4EFE6;
+  --p-surface: #FFFDF8;
+  --p-elevated: #EAE2D3;
+  --p-border: rgba(42, 33, 24, 0.13);
+  --p-text: #2A2118;
+  --p-muted: #6E5E4F;
+  --p-accent: #C84B31;
+  --p-accent-hover: #AD3B23;
+  --p-accent-fg: #FFFFFF;
+}
+
+:root[data-theme="blue"] {
+  --p-canvas: #0A1628;
+  --p-surface: #11223D;
+  --p-elevated: #183054;
+  --p-border: rgba(148, 197, 255, 0.15);
+  --p-text: #EAF2FF;
+  --p-muted: #9BB7DB;
+  --p-accent: #38BDF8;
+  --p-accent-hover: #0EA5E9;
+  --p-accent-fg: #071324;
+}
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--p-canvas);
+    color: var(--p-text);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--p-canvas);
+    color: var(--p-text);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--p-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--p-elevated);
+  border-radius: 4px;
+}
